@@ -84,3 +84,5 @@ footer .btn{border-color:#fff;color:#fff}footer .btn:hover{background:#fff;color
 footer small{display:block;margin-top:40px;color:#8a9bb0;font-size:13px}
 @media(max-width:820px){#mb{display:block}header.top ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}header.top ul.o{display:flex}header.top li{padding:8px 0}.hero .w,.two,.card,.cg,.hg,.mg,.g3{grid-template-columns:1fr}.ph{max-width:280px;order:-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{animation:none}.spec path{animation:none;stroke-dashoffset:0}*{transition:none!important}}
+.hero .ph{width:220px;max-width:100%;aspect-ratio:1;border-radius:50%;justify-self:center}
+.hero .ph img{object-position:center top}

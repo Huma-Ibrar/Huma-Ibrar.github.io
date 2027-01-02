@@ -12,4 +12,13 @@ const P=[['index.html','Home'],['about.html','About'],['projects.html','Projects
 const cur=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin','<header class="top"><div class="w"><a href="index.html"><b>Huma Ibrar</b></a><button id="mb" aria-label="Menu">Menu</button><ul id="nv">'+P.map(p=>'<li><a href="'+p[0]+'"'+(p[0]===cur?' class="on"':'')+'>'+p[1]+'</a></li>').join('')+'</ul></div></header>');
 document.getElementById('mb').onclick=()=>document.getElementById('nv').classList.toggle('o');
-document.body.insertAdjacentHTML('beforeend','<footer><div class="w"><h2>Get in touch</h2><p class="lead">Open to internships and research collaborations.</p><div class="btns"><a class="btn" href="mailto:ibrarhuma4@gmail.com">'+I.mail+'Email</a><a class="btn" href="mailto:humaibrar.cs@outlook.com">'+I.mail+'Outlook</a><a class="btn" href="https://www.linkedin.com/in/huma-ibrar-192402363/" target="_blank" rel="noopener">'+I.in+'LinkedIn</a><a class="btn" href="https://github.com/Huma-Ibrar" target="_blank" rel="noopener">'+I.gh+'GitHub</a></div><small>Islamabad, Pakistan<br>© 2027 Huma Ibrar</small></div></footer>');
+document.body.insertAdjacentHTML('beforeend','<footer><div class="w"><h2>Get in touch</h2><p class="lead">Open to internships and research collaborations.</p><div class="btns"><a class="btn" href="mailto:ibrarhuma4@gmail.com">'+I.mail+'ibrarhuma4@gmail.com</a><a class="btn" href="mailto:humaibrar.cs@outlook.com">'+I.mail+'humaibrar.cs@outlook.com</a><a class="btn" href="https://www.linkedin.com/in/huma-ibrar-192402363/" target="_blank" rel="noopener">'+I.in+'LinkedIn</a><a class="btn" href="https://github.com/Huma-Ibrar" target="_blank" rel="noopener">'+I.gh+'GitHub</a></div><small>Islamabad, Pakistan<br>© 2027 Huma Ibrar</small></div></footer>');
+
+document.querySelectorAll('footer a[href^="mailto:"]').forEach(a=>a.addEventListener('click',()=>{
+  if(!navigator.clipboard)return;
+  navigator.clipboard.writeText(a.getAttribute('href').slice(7)).then(()=>{
+    let m=a.parentNode.nextElementSibling;
+    if(!m.classList.contains('cp')){m=document.createElement('p');m.className='cp lead';m.setAttribute('role','status');a.parentNode.after(m);}
+    m.textContent='Email address copied';
+  }).catch(()=>{});
+}));
